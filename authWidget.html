@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Manage Connections</title>
   <style>
     body {
@@ -13,17 +13,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       min-height: 100vh;
     }
 
     .container {
       text-align: center;
+      width: 100%;
+      padding: 40px 20px;
     }
 
     .title-button {
-      padding: 15px 30px;
-      font-size: 24px;
+      padding: 16px 40px;
+      font-size: 28px;
       background-color: #007BFF;
       color: white;
       border: none;
@@ -37,10 +39,9 @@
     }
 
     .iframe-container {
-      margin-top: 30px;
-      width: 90%;
-      max-width: 1200px;
-      height: 700px;
+      margin-top: 40px;
+      width: 95vw;
+      height: 90vh;
       display: none;
     }
 
@@ -48,7 +49,8 @@
       width: 100%;
       height: 100%;
       border: 2px solid #ccc;
-      border-radius: 8px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
     }
   </style>
 </head>
@@ -56,7 +58,7 @@
   <div class="container">
     <button class="title-button" onclick="showIframe()">Manage Connections</button>
     <div class="iframe-container" id="iframeContainer">
-      <iframe src="https://www.workato.com/direct_link/embedded/connections/18101646?workato_dl_token=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.NHVaYe26MbtOYhSKkoKYdFVomg4i8ZJd8_-RU8VNbftc4TSMb4bXP3l3YlNWACwyXPGffz5aXHc6lty1Y2t4SWRqGteragsVdZufDn5BlnJl9pdR_kdVFUsra2rWKEofkZeIC4yWytE58sMIihvo9H1ScmmVwBcQP6XETqYd0aSHp1gOa9RdUPDvoXQ5oqygTqVtxaDr6wUFKrKItgBMzWIdNZ6y7O9E0DhEPTbE9rfBo6KTFsHAZnMg4k68CDp2woYIaXbmYTWcvbzIuHO7_37GT79XdIwkm95QJ7hYC9RiwrV7mesbY4PAahERJawntho0my942XheVLmGwLMBkQ"></iframe>
+      <iframe src="https://www.workato.com/direct_link/embedded/connections/18101646?workato_dl_token=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ZjA1NDc1YzllYTI0NzkxNmQzOGM1ZTlhNDYzODFhMGY4MWQwZDVlNjhjZDJkYTZiMTUwMDA1ZWIwYTVhZjg5OjYyOTg5NDE6NzQ0MjcyIiwiaWF0IjoiMTYyNDA0MzQ2MSIsImp0aSI6IjNvYXkydDJrbnRHYnhyMXloU0lObiIsIm9yaWdpbiI6Imh0dHA6Ly8xMjcuMC4wLjE6NTUwMC9hdXRoV2lkZ2V0Lmh0bWwifQ.O5UTvtHWwaTwcbTRaOvQMkH9GZY08-BFrj4f1VHTEnhFAPDEK91X5ZALQJv8cfs84prYo5PSMAJB19eMPAWVgD55X6F9YHtb41jlRuOyTQYgIAbGUtk5nSLOFfc2SVvxS4jH12a5_2dRCxgZUoXJmOf-RZUPzBD4pvEfUeszjigljA4IijHOu4ollZBHie_k4RCPfnGxwk-GintA80KT4NMplq6fIKh0azk96u2yK4SfwyddyIz58s5ndLT0HP6x32uFlt5t7cu3lYKwmcsd6V8EVFKsotJRnbWiZ1tJ23Z0ljRppZVqj60GT-N30xZa6icTfQ8g1kK35KlvUBAI0A"></iframe>
     </div>
   </div>
 
@@ -64,6 +66,10 @@
     function showIframe() {
       const iframeContainer = document.getElementById('iframeContainer');
       iframeContainer.style.display = 'block';
+      window.scrollTo({
+        top: iframeContainer.offsetTop,
+        behavior: 'smooth'
+      });
     }
   </script>
 </body>
